@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<script>
+  (function() {
+    var GA_ID = 'G-Q029P64RRQ';
+    var isLocalDev = ['localhost', '127.0.0.1', ''].includes(location.hostname);
+    if (isLocalDev) return;
+    try { if (/[?&]no_ga=0/.test(location.search)) localStorage.removeItem('no_ga'); if (/[?&]no_ga=1/.test(location.search)) localStorage.setItem('no_ga', '1'); if (localStorage.getItem('no_ga') === '1') return; } catch (e) {}
+    var gaQ = new URLSearchParams(location.search); if (gaQ.get('obs') === '1' || gaQ.get('no_ga') === '1') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    document.addEventListener('click', function(e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="booth.pm"]:not([href*="/search"])') : null;
+      if (!a) return;
+      gtag('event', 'booth_click', { link_url: a.href, link_id: a.id || '', link_text: (a.textContent || '').trim().slice(0, 40) });
+    });
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ポストカードのテンプレートを無料で作成(登録不要)。はがきサイズ100&#215;148mm・A6・2L判の塗り足し3mmつきテンプレート画像と、ピクセル数がすぐわかります。絵を入れて、同人の裏面(奥付)も作れて家で印刷できます。">
+<link rel="canonical" href="https://uuhai0625.github.io/postcard-template-maker/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ポストカードテンプレートメーカー|塗り足しつきのはがきサイズと同人の裏面(奥付)を無料で作成">
+<meta property="og:description" content="ポストカードのテンプレートを無料で作成(登録不要)。はがきサイズ100&#215;148mm・A6・2L判の塗り足し3mmつきテンプレート画像と、ピクセル数がすぐわかります。絵を入れて、同人の裏面(奥付)も作れて家で印刷できます。">
+<meta property="og:url" content="https://uuhai0625.github.io/postcard-template-maker/">
+<meta property="og:image" content="https://uuhai0625.github.io/postcard-template-maker/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>ポストカードテンプレートメーカー|塗り足しつきのはがきサイズと同人の裏面(奥付)を無料で作成</title>
+<style>
+  :root {
+    --bg: #f6f3f5;
+    --panel: #ffffff;
+    --border: #e2d9df;
+    --field-border: #5f5560;
+    --text: #2a2329;
+    --muted: #5b5159;
+    --accent: #8a3d6b;
+    --accent-dark: #632a4c;
+    --soft: #f6e9f1;
+    --ng: #b3261e;
+    --locked: #d4c8d0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+  header { background: var(--accent-dark); color: #fff; padding: 24px 20px 18px; text-align: center; }
+  header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+  header p { margin: 0; font-size: .9rem; }
+  main { max-width: 1120px; margin: 0 auto; padding: 22px 16px 50px; }
+  main > * { min-width: 0; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-areas: "size pv" "front pv" "back pv"; column-gap: 18px; align-items: start; }
+  .layout > * { min-width: 0; }
+  #size-card { grid-area: size; } #front-card { grid-area: front; } #back-card { grid-area: back; }
+  #pv-card { grid-area: pv; position: sticky; top: 12px; }
+  section.card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; }
+  section.card h2 { margin: 0 0 6px; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .desc { color: var(--muted); font-size: .86rem; margin: 0 0 12px; }
+  .fine { color: var(--muted); font-size: .84rem; margin: 8px 0 0; }
+  .badge { display: inline-block; font-size: .7rem; padding: 2px 8px; border-radius: 999px; background: #fff1cc; color: #7a5600; font-weight: bold; }
+  .hidden { display: none !important; }
+  label.field, div.field { display: block; margin-bottom: 12px; }
+  .lbl { font-size: .88rem; font-weight: bold; display: block; }
+  .hint { font-size: .8rem; color: var(--muted); font-weight: normal; display: block; margin-top: 2px; }
+  select, input[type=text], input[type=number] { margin-top: 5px; min-height: 44px; border: 1px solid var(--field-border); border-radius: 8px; font-size: 1rem; font-family: inherit; background: #fff; color: var(--text); width: 100%; padding: 8px 10px; }
+  input[type=file] { margin-top: 5px; font-size: .88rem; max-width: 100%; min-height: 44px; }
+  input[type=range] { width: 100%; min-height: 44px; accent-color: var(--accent); }
+  .row2 { display: flex; gap: 12px; }
+  .row2 > * { flex: 1; min-width: 0; }
+  .seg { display: flex; gap: 8px; margin-top: 5px; flex-wrap: wrap; }
+  .seg label { flex: 1; min-width: 110px; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--field-border); border-radius: 8px; cursor: pointer; font-size: .9rem; }
+  .seg input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .seg label:has(input:checked) { border-color: var(--accent); background: var(--soft); font-weight: bold; }
+  .seg label:has(input:disabled) { opacity: .55; cursor: not-allowed; }
+  .jump { display: none; margin-top: 10px; font-size: .9rem; color: var(--accent-dark); }
+  .btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { min-height: 44px; min-width: 44px; padding: 9px 16px; border-radius: 8px; font-size: .9rem; cursor: pointer; border: 1px solid var(--field-border); background: #fff; color: var(--text); font-family: inherit; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: bold; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+  .btn-row .btn { flex: 1; }
+  .mv { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+  .chk { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: .9rem; cursor: pointer; }
+  .chk input { width: 20px; height: 20px; accent-color: var(--accent); }
+  .status { font-size: .86rem; color: var(--muted); margin-top: 6px; min-height: 1.2em; }
+  .status.err { color: var(--ng); font-weight: bold; }
+  .note { font-size: .86rem; margin: 8px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--soft); }
+  .note.warn { background: #fff4e0; }
+  .note:empty { display: none; }
+  .pvs { display: flex; gap: 12px; justify-content: center; align-items: flex-start; border: 1px solid var(--border); border-radius: 8px; background: #e9e4e8; padding: 12px; }
+  .pvs figure { margin: 0; flex: 1; min-width: 0; text-align: center; }
+  .pvs figcaption { font-size: .82rem; color: var(--muted); margin-bottom: 4px; }
+  .pvs canvas { max-width: 100%; max-height: min(440px, 52vh); width: auto; height: auto; display: inline-block; box-shadow: 0 1px 4px rgba(0,0,0,.25); background: #fff; touch-action: none; }
+  #cvFront { cursor: grab; }
+  #cvFront.drag { cursor: grabbing; }
+  .spec { font-size: .9rem; margin: 10px 0 0; padding: 0; list-style: none; }
+  .spec li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--border); padding: 4px 0; }
+  .spec b { font-variant-numeric: tabular-nums; text-align: right; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .82rem; color: var(--muted); margin-top: 8px; }
+  .legend span::before { content: ""; display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--c); vertical-align: middle; margin-right: 5px; }
+  .legend span.dash::before { border-top-style: dashed; }
+  .legend span.fill::before { height: 12px; border: 1px solid #e2483d; background: var(--c); }
+  .guide { font-size: .9rem; }
+  .guide h3 { font-size: .95rem; margin: 14px 0 4px; }
+  .guide ul { padding-left: 1.3em; margin: 6px 0; }
+  .guide li { margin: 4px 0; }
+  .guide table { border-collapse: collapse; font-size: .86rem; margin: 6px 0; }
+  .guide th, .guide td { border: 1px solid var(--border); padding: 4px 8px; text-align: left; }
+  .tbl-wrap { overflow-x: auto; }
+  .locked-panel { border: 1px dashed var(--locked); border-radius: 10px; padding: 16px; text-align: center; color: var(--muted); background: #fbf8fa; }
+  .locked-panel .lead { color: var(--text); font-weight: bold; }
+  .locked-panel .feat-list { text-align: left; max-width: 620px; margin: 10px auto; font-size: .88rem; padding-left: 1.2em; }
+  .buy-btn { display: inline-block; margin-top: 8px; background: var(--accent-dark); color: #fff; font-weight: bold; padding: 11px 22px; border-radius: 999px; text-decoration: none; font-size: .9rem; }
+  footer { max-width: 1120px; margin: 0 auto; padding: 0 16px 40px; font-size: .84rem; color: var(--muted); }
+  footer p { margin: 10px 0; }
+  footer a { color: var(--muted); }
+  #printArea { display: none; }
+  @media print {
+    body > *:not(#printArea) { display: none !important; }
+    body { background: #fff; }
+    #printArea { display: block; }
+    #printArea .pc { position: relative; overflow: hidden; break-after: page; }
+    #printArea .pc img { position: absolute; display: block; }
+  }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "size" "front" "back" "pv"; }
+    #pv-card { position: static; }
+    .jump { display: inline-block; }
+  }
+  @media (max-width: 600px) {
+    .row2 { flex-direction: column; gap: 0; }
+    section.card { padding: 16px 12px; }
+  }
+</style>
+<style id="pageStyle"></style>
+<!--ANSHIN_CSS_START--><style>:root{--anshin-w:1088px;--anshin-pad:16px}.anshin-strip,.anshin{box-sizing:border-box;width:min(var(--anshin-w),calc(100% - 2 * var(--anshin-pad)));margin-left:auto;margin-right:auto}.anshin-strip{list-style:none;margin-top:10px;margin-bottom:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:.8rem;line-height:1.5}.anshin-strip li{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:1px solid rgba(20,120,90,.45);border-radius:999px;background:rgba(20,120,90,.07)}.anshin-strip li.anshin-more{border:0;background:none;padding:3px 2px}.anshin-strip a,.anshin a{color:inherit}.anshin{margin-top:18px;margin-bottom:18px;padding:14px 18px;border:1px solid rgba(20,120,90,.45);border-radius:10px;background:rgba(20,120,90,.05);font-size:.86rem;line-height:1.7}.anshin h2{font-size:1rem;margin:0 0 6px}.anshin p{margin:0 0 6px}.anshin ul{margin:0;padding-left:1.2em}.anshin li{margin:3px 0}.anshin details{margin-top:6px}.anshin summary{cursor:pointer;font-weight:bold}.anshin .anshin-meta{margin:8px 0 0;font-size:.8rem;opacity:.85}@media print{.anshin,.anshin-strip{display:none!important}}</style><!--ANSHIN_CSS_END-->
+<!--UPSELL_CSS_START--><style>.upsell-top{box-sizing:border-box;width:min(var(--anshin-w,880px),calc(100% - 2 * var(--anshin-pad,16px)));margin:12px auto 0;font-size:.85rem;line-height:1.6}.upsell-top a{color:inherit}.upsell-assure{list-style:none;margin:12px 0 10px;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px;font-size:.8rem;line-height:1.5}.upsell-assure li{padding:3px 10px;border:1px solid rgba(20,120,90,.45);border-radius:12px;background:rgba(20,120,90,.06)}.upsell-terms{margin:8px 0 0;font-size:.78rem;line-height:1.6;opacity:.85}.upsell-toast{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:9999;box-sizing:border-box;width:min(520px,calc(100% - 24px));padding:14px 56px 14px 16px;border-radius:12px;background:#fff;color:#222;border:1px solid #c9c2d6;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:.88rem;line-height:1.6}.upsell-toast p{margin:0 0 6px;font-weight:bold}.upsell-toast ul{margin:0 0 10px;padding-left:1.2em}.upsell-toast li{margin:2px 0}.upsell-toast .upsell-note{display:block;margin-top:6px;font-size:.75rem;color:#555}.upsell-toast .upsell-go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#c9283e;color:#fff;font-weight:bold;text-decoration:none}.upsell-toast.upsell-calm .upsell-go{background:#3f4a63}.upsell-toast .upsell-go:focus-visible,.upsell-toast .upsell-x:focus-visible{outline:3px solid #2560c4;outline-offset:2px}.upsell-toast .upsell-x{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#555;font-size:1.3rem;line-height:1;cursor:pointer}.upsell-inline{white-space:nowrap;color:inherit;text-decoration:underline;text-underline-offset:2px}@media print{.upsell-top,.upsell-assure,.upsell-terms,.upsell-toast,.upsell-inline{display:none!important}}</style><!--UPSELL_CSS_END-->
+<!--JSONLD_START--><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ポストカードテンプレートメーカー(同人・無料)","url":"https://uuhai0625.github.io/postcard-template-maker/","description":"ポストカードのテンプレートを無料で作成(登録不要)。はがきサイズ100×148mm・A6・2L判の塗り足し3mmつきテンプレート画像と、ピクセル数がすぐわかります。絵を入れて、同人の裏面(奥付)も作れて家で印刷できます。","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Person","name":"uuhai0625","url":"https://uuhai0625.github.io/"}}</script><!--JSONLD_END-->
+</head>
+<body>
+
+<header>
+  <h1>ポストカードテンプレートメーカー(同人・無料)</h1>
+  <p>はがきサイズ(100×148mm)のポストカードを、塗り足し・安全線つきのテンプレートで。絵を入れて、裏面には同人の奥付(タイトル・サークル名・発行日・連絡先)を入れられます。登録不要・ブラウザだけで使えます</p>
+</header>
+<!--ANSHIN_STRIP_START-->
+<ul class="anshin-strip" aria-label="データの扱い">
+  <li><span aria-hidden="true">✓</span> 入力内容はこの端末の中だけで処理</li>
+  <li><span aria-hidden="true">✓</span> 登録・ログイン不要</li>
+  <li><span aria-hidden="true">✓</span> 仕組みを公開中</li>
+  <li class="anshin-more"><a href="#anshin">データの扱いをくわしく</a></li>
+</ul>
+<!--ANSHIN_STRIP_END-->
+<!--UPSELL_TOP_START--><p class="upsell-top no-print" id="upsellTop">このページは無料のまま使えます。機能を増やしたい方は <a href="#pro-section">買い切り版(¥100・1回払い)<span aria-hidden="true"> ↓</span></a></p><!--UPSELL_TOP_END-->
+
+<main>
+<div class="layout">
+
+  <section class="card" id="size-card">
+    <h2>① 大きさ</h2>
+    <label class="field"><span class="lbl">仕上がりサイズ</span>
+      <select id="inSize">
+        <option value="0" selected>はがき(100×148mm)</option>
+        <option value="1">A6(105×148mm)</option>
+        <option value="2">2L判(127×178mm)</option>
+      </select>
+    </label>
+    <div class="field"><span class="lbl">向き(表の絵)</span>
+      <div class="seg" role="radiogroup" aria-label="向き">
+        <label><input type="radio" name="orient" value="p" checked> 縦</label>
+        <label><input type="radio" name="orient" value="l"> 横</label>
+      </div>
+    </div>
+    <div class="row2">
+      <label class="field"><span class="lbl">塗り足し</span>
+        <select id="inBleed"><option value="3" selected>3mm(多くの印刷所)</option><option value="5">5mm</option></select>
+      </label>
+      <label class="field"><span class="lbl">安全線(内側)</span>
+        <select id="inSafe"><option value="3">3mm</option><option value="5" selected>5mm</option></select>
+        <span class="hint">文字や顔はこの内側に</span>
+      </label>
+    </div>
+    <label class="field"><span class="lbl">解像度</span>
+      <select id="inDpi">
+        <option value="350" selected>350dpi(カラーのふつう)</option>
+        <option value="300">300dpi</option>
+        <option value="600">600dpi(モノクロ2階調など)</option>
+      </select>
+    </label>
+    <p class="note" id="sizeNote" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="front-card">
+    <h2>② 表(絵の面)</h2>
+    <label class="field"><span class="lbl">絵を選ぶ</span><input type="file" id="inFile" accept="image/png,image/jpeg,image/webp,image/gif"><span class="hint">塗り足しまでいっぱいに広げて入れます。見本の上でドラッグすると位置を動かせます</span></label>
+    <label class="field"><span class="lbl">大きさ <span id="zoomVal">100%</span></span><input type="range" id="inZoom" min="100" max="400" step="1" value="100" aria-describedby="zoomVal"></label>
+    <div class="mv" role="group" aria-label="絵の位置">
+      <button type="button" class="btn" data-mv="-1,0" aria-label="左へ">←</button>
+      <button type="button" class="btn" data-mv="0,-1" aria-label="上へ">↑</button>
+      <button type="button" class="btn" data-mv="0,1" aria-label="下へ">↓</button>
+      <button type="button" class="btn" data-mv="1,0" aria-label="右へ">→</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="rotBtn">90°回す</button>
+      <button type="button" class="btn" id="centerBtn">中央に戻す</button>
+    </div>
+    <p class="note" id="frontNote" aria-live="polite"></p>
+    <div class="status" id="frontSt" role="status"></div>
+    <a class="jump" href="#pv-card">見本で確かめる ↓</a>
+  </section>
+
+  <section class="card" id="back-card">
+    <h2>③ 裏面</h2>
+    <div class="field"><span class="lbl">裏面の形</span>
+      <div class="seg" role="radiogroup" aria-label="裏面の形">
+        <label><input type="radio" name="backType" value="oku" checked> 奥付</label>
+        
+        <label><input type="radio" name="backType" value="none"> 白紙</label>
+      </div>
+      
+    </div>
+    <div id="okuFields">
+      <label class="field"><span class="lbl">タイトル</span><input type="text" id="inTitle" maxlength="30" placeholder="例: 夏のおわりに"></label>
+      <div class="row2">
+        <label class="field"><span class="lbl">サークル名</span><input type="text" id="inCircle" maxlength="24"></label>
+        <label class="field"><span class="lbl">作者名</span><input type="text" id="inAuthor" maxlength="24"></label>
+      </div>
+      <div class="row2">
+        <label class="field"><span class="lbl">発行日</span><input type="text" id="inDate" maxlength="30" placeholder="例: 2026年12月30日 発行"></label>
+        <label class="field"><span class="lbl">イベント名(なくても可)</span><input type="text" id="inEvent" maxlength="30"></label>
+      </div>
+      <label class="field"><span class="lbl">連絡先(X・pixiv・サイトなど)</span><input type="text" id="inContact" maxlength="50" placeholder="例: X @example"></label>
+      <label class="field"><span class="lbl">印刷所(なくても可)</span><input type="text" id="inPrinter" maxlength="30"></label>
+      <label class="field"><span class="lbl">注意書き</span><input type="text" id="inNote" maxlength="50" value="無断転載・転売・複製を禁じます。"></label>
+      <div class="row2">
+        <label class="field"><span class="lbl">位置</span>
+          <select id="inPos"><option value="bc" selected>下・中央</option><option value="br">右下</option><option value="bl">左下</option><option value="c">まん中</option></select>
+        </label>
+        <label class="field"><span class="lbl">書体</span>
+          <select id="inFont"><option value="g" selected>ゴシック</option><option value="m">明朝</option></select>
+        </label>
+      </div>
+    </div>
+    <p class="note" id="backNote" aria-live="polite"></p>
+    <a class="jump" href="#pv-card">見本と保存へ ↓</a>
+  </section>
+
+  <section class="card" id="pv-card">
+    <h2>④ 見本と保存・印刷</h2>
+    <div class="pvs">
+      <figure><figcaption>表</figcaption><canvas id="cvFront" width="300" height="440" tabindex="0" role="img" aria-label="表の見本(矢印キーで絵を動かせます)"></canvas></figure>
+      <figure><figcaption>裏</figcaption><canvas id="cvBack" width="300" height="440" role="img" aria-label="裏面の見本"></canvas></figure>
+    </div>
+    <label class="chk"><input type="checkbox" id="inGuide" checked> 見本に線を表示する</label>
+    <div class="legend" aria-hidden="true">
+      <span style="--c:#e2483d">仕上がり線(ここで切る)</span><span class="dash" style="--c:#2f6fd6">安全線(文字はこの内側)</span><span class="fill" style="--c:rgba(226,72,61,.16)">塗り足し(切り落とす)</span>
+    </div>
+    <ul class="spec" id="spec"></ul>
+    <div class="status" id="outSt" role="status"></div>
+    <div class="btn-row">
+      <button type="button" class="btn primary" id="saveBtn">テンプレート画像を保存(PNG)</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="inClear"> テンプレートの背景を透明にする(絵の上に重ねる用)</label>
+    <div class="btn-row">
+      <button type="button" class="btn" id="printFrontBtn">表を家で印刷</button>
+      <button type="button" class="btn" id="printBackBtn">裏を家で印刷</button>
+    </div>
+    
+    <p class="fine">テンプレート画像は、CLIP STUDIO PAINTやPhotoshopなどでいちばん上のレイヤーにして、下に絵を描きます。画像には解像度(dpi)の情報も入っています。入稿するときは線のレイヤーを消してください。</p>
+    <p class="fine">家で印刷: プリンターの設定で用紙を「はがき」(2L判は「2L」)、「フチなし」にすると、塗り足しが外へはみ出して端まで色が入ります。まず普通紙で1枚試してください。</p>
+    <p class="fine" id="creditNote"></p>
+  </section>
+
+</div>
+
+  <section class="card" id="pro-section">
+    <h2>入稿用PNG(表・裏)・郵便はがきの宛名面 <span class="badge">買い切り版 ¥100(税込)</span></h2>
+    <div class="locked-panel">
+      <p class="lead">奥付・宛名面を組んだ裏面を、塗り足しつきの画像に。</p>
+      <p>このページの機能は無料でそのまま使えます。買い切り版(ダウンロード購入)では、次の機能が増えます:</p>
+      <ul class="feat-list">
+        <li><strong>裏面の入稿用データ</strong>: 奥付を組んだ裏面を、塗り足しまで入った画像(350dpiなど・解像度の情報つきのRGBのPNG)で保存。表の絵も同じ大きさで書き出せます。CMYKやPSD・PDF指定の入稿先では、変換してから入稿してください</li>
+        <li><strong>郵便はがきの宛名面</strong>: 「郵便はがき」の文字・郵便番号の枠(朱色)・切手の位置を入れ、下半分に奥付。郵便で送れるポストカードに</li>
+        <li><strong>ツール名が入りません</strong>(無料版はテンプレート画像の塗り足しに小さく入ります)</li>
+        <li><strong>パソコンで使うHTMLファイルです</strong>(スマホでの動作は保証していません)。ダブルクリックで開くだけ、ネットにつながっていなくても使えます</li>
+      </ul>
+<!--UPSELL_ASSURE_START--><ul class="upsell-assure" aria-label="買い切り版について"><li>¥100(税込)の1回払い・月額なし</li><li>パソコン向けのHTMLファイル(スマホでは開けない機種あり)</li><li>ネットにつながっていなくても動く</li><li>BOOTHで購入(クレジットカード・楽天ペイは手数料なし、コンビニ・銀行払いは別途手数料)</li></ul><!--UPSELL_ASSURE_END-->
+      <a class="buy-btn" href="https://uuhai0625.booth.pm/items/9209829" id="buyLink" target="_blank" rel="noopener">買い切り版を見る(BOOTH・新しいタブ)</a><!--UPSELL_TERMS_START--><p class="upsell-terms">販売者の情報・返品などの販売条件は、BOOTHの商品ページでご確認ください。BOOTHでの購入にはpixivのアカウントが必要です。</p><!--UPSELL_TERMS_END-->
+    </div>
+  </section>
+
+  <section class="card guide" id="guide">
+    <h2>ポストカードの作り方とサイズ</h2>
+    <h3>ポストカードのサイズとピクセル数(塗り足し3mm込み)</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>大きさ</th><th>塗り足し込み</th><th>350dpi</th><th>300dpi</th></tr>
+      <tr><td>はがき 100×148mm</td><td>106×154mm</td><td>1,461×2,122px</td><td>1,252×1,819px</td></tr>
+      <tr><td>A6 105×148mm</td><td>111×154mm</td><td>1,530×2,122px</td><td>1,311×1,819px</td></tr>
+      <tr><td>2L判 127×178mm</td><td>133×184mm</td><td>1,833×2,535px</td><td>1,571×2,173px</td></tr>
+    </table></div>
+    <h3>塗り足しと安全線</h3>
+    <ul>
+      <li><strong>塗り足し</strong>: 仕上がり線の外側。切るときのずれで白いふちが出ないよう、絵や背景の色をここまで伸ばします(多くの印刷所は3mm)。</li>
+      <li><strong>安全線</strong>: 仕上がり線の内側。文字や顔はこの内側に入れると、切るときにずれても切れません。</li>
+    </ul>
+    <h3>同人のポストカードの裏面</h3>
+    <ul>
+      <li>イベントで頒布するポストカードは、裏面に奥付(タイトル・サークル名・作者名・発行日・連絡先)を入れることが多いです。必須ではないことが多いですが、入れておくと連絡先が伝わります。入稿先・イベントの決まりも確かめてください。</li>
+      <li>郵便で送るなら、宛名面に「郵便はがき」(または「POST CARD」など同じ意味の文字)を入れます。大きさは長い辺14〜15.4cm・短い辺9〜10.7cm、重さ2〜6g、紙の厚さ・強さは郵便局のはがき並み以上、宛名面は白か淡い色にします。宛名面の下半分までは通信文(奥付など)を書けます。2L判は郵便はがきの大きさを超えるので、封筒に入れて定形外郵便などで送ります。</li>
+      <li>郵便番号の枠の位置は、日本郵便の仕様(上端から12mm・右端から8mm)を目安にしています。送るのが目的なら、市販のはがき用紙(郵便番号の枠が印刷済み)を使うのも確実です。</li>
+      <li>宛名面(郵便番号の枠など)を入れた裏面は、買い切り版で作れます。</li>
+    </ul>
+    <h3>よくある質問</h3>
+    <ul>
+      <li><strong>絵がぼやけそう?</strong> 選んだ絵の大きさから、印刷したときの解像度を計算して、250dpiより低いときはお知らせします。</li>
+      <li><strong>家のプリンターで端まで印刷できない?</strong> 「フチなし印刷」に対応していないプリンターでは、まわりに白いふちが出ます。A4などに印刷して切る場合は、テンプレート画像の線を目安にしてください。</li>
+      <li><strong>入れた絵や文字は送られる?</strong> 送られません。すべてこのブラウザの中で処理します。</li>
+    </ul>
+    <p class="fine">寸法は一般的な規格や公開されている仕様をもとにした目安です。印刷所の仕様は入稿先によって違うので、入稿前に必ず入稿先の案内・テンプレートで確かめてください。</p>
+  </section>
+
+</main>
+
+<!--ANSHIN_START-->
+<section class="anshin" id="anshin" aria-labelledby="anshin-title">
+  <h2 id="anshin-title">データの扱いについて</h2>
+  <p>このページには、入力した内容を受け取る仕組みがありません。文字も画像も、あなたのスマホやパソコンの中だけで処理されます。</p>
+  <ul>
+    <li>画像などのファイルを選んでも、アップロードはされません。端末の中で読み込んで処理します。</li>
+    <li>会員登録・ログイン・メールアドレスの入力はありません。</li>
+    <li>自分で確かめたい方へ: ページを開いたあと機内モードにしても、そのまま使えます。</li>
+  </ul>
+  <details>
+    <summary>もっとくわしく(保存・アクセス解析・公開について)</summary>
+    <ul>
+      <li>保存されるデータは、この端末のこのブラウザの中にだけ残ります(localStorage・sessionStorage)。共用のパソコンでは使い終わったら消してください。</li>
+      <li>アクセス解析(Google Analytics)のため、見たページのURL・参照元・端末やブラウザの種類・おおよその地域(IPアドレスから推定)・Cookieの識別子・BOOTHへのリンクのクリック・どのボタンを押したか(回数や選んだ設定を含む)がGoogleに送られます。目的は利用状況の把握です。入力した文字や画像は送りません。(<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleによるデータの使用</a>/<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">計測を止めるアドオン</a>。止めてもツールはそのまま使えます)</li>
+      <li>このツールの結果や作成物は目安です。入稿・契約・販売などの前には、印刷所や公式の情報でご確認ください。</li>
+      <li>処理の中身はすべて公開しています(詳しい方向け: <a href="https://github.com/uuhai0625/postcard-template-maker" target="_blank" rel="noopener">GitHub</a>)。</li>
+    </ul>
+  </details>
+  <p class="anshin-meta">作っている人: ウーハイ(個人開発)/不具合・ご質問は<a href="https://x.com/uuhai0625" target="_blank" rel="noopener">X(@uuhai0625)</a>へ/<a href="https://uuhai0625.github.io/" target="_blank" rel="noopener">ほかのツール</a>/この説明の更新日: 2026-10-13</p>
+</section>
+<!--ANSHIN_END-->
+
+<footer>
+  <p id="privacyNote">入力した内容や画像はどこにも送信されません(すべてこのブラウザの中で処理します)。</p>
+  <p>CLIP STUDIO PAINTは株式会社セルシスの、PhotoshopはAdobe Inc.の商標または登録商標です。このツールは非公式で、各社とは関係ありません。</p>
+  <p><a href="https://uuhai0625.booth.pm/" target="_blank" rel="noopener">他のツールも見る(BOOTHショップ)</a></p>
+  <p>不具合・ご要望は X <a href="https://x.com/uuhai0625" target="_blank" rel="noopener">@uuhai0625</a> まで。</p>
+  <p class="related-tools no-print">関連する無料ツール: <a href="https://uuhai0625.github.io/toreca-template/" target="_blank" rel="noopener">トレカテンプレートメーカー</a> ・ <a href="https://uuhai0625.github.io/hyoushi-template/" target="_blank" rel="noopener">表紙テンプレートメーカー</a> ・ <a href="https://uuhai0625.github.io/nefuda-maker/" target="_blank" rel="noopener">値札メーカー</a> ・ <a href="https://uuhai0625.github.io/nyuko-checker/" target="_blank" rel="noopener">入稿まえチェッカー</a> ・ <a href="https://uuhai0625.github.io/#free-tools">ツール一覧</a></p>
+</footer>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var EDITION = "free"; // "full" で買い切り完全版
+
+  function track(name, params) {
+    if (!window.dataLayer) return;
+    (function () { window.dataLayer.push(arguments); })("event", name, params || {});
+  }
+  var $ = function (id) { return document.getElementById(id); };
+  function setSt(id, msg, err) { var e = $(id); if (!e) return; e.textContent = msg; e.classList.toggle("err", !!err); }
+  function checked(id) { var e = $(id); return !!(e && e.checked); }
+  function radio(name) { var e = document.querySelector('input[name="' + name + '"]:checked'); return e ? e.value : ""; }
+  function val(id) { var e = $(id); return e ? e.value.trim() : ""; }
+
+  var CREDIT = true;
+  
+  var IN = 25.4;
+  // [名前, 短い辺, 長い辺, 郵便はがきにできるか]
+  var SIZES = [["はがき", 100, 148, true], ["A6", 105, 148, true], ["2L判", 127, 178, false]];
+  var FONTS = { g: '"Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif', m: '"Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", serif' };
+  var ZIP_RED = "#e8380d";
+
+  function r2(v) { return Math.round(v * 100) / 100; }
+  function px(mm, dpi) { return Math.round(mm / IN * dpi); }
+
+  function conf() {
+    var s = SIZES[+$("inSize").value] || SIZES[0], land = radio("orient") === "l";
+    var C = { name: s[0], sw: s[1], lw: s[2], postalOk: s[3], land: land, bleed: +$("inBleed").value || 3, safe: +$("inSafe").value || 5, dpi: +$("inDpi").value || 350 };
+    C.back = radio("backType") || "oku";
+    if (C.back === "postal" && !C.postalOk) C.back = "oku";
+    C.front = { w: land ? C.lw : C.sw, h: land ? C.sw : C.lw };
+    // 宛名面はいつも縦
+    C.backDim = C.back === "postal" ? { w: C.sw, h: C.lw } : C.front;
+    C.font = FONTS[$("inFont").value] || FONTS.g;
+    return C;
+  }
+
+  // ===== 表の絵 =====
+  var art = { img: null, zoom: 1, ox: 0, oy: 0, rot: 0 };
+  function artGeom(D, b) {
+    // 塗り足しを含む面(mm)に対して、絵を置く大きさ(mm/画像1px)と、ずらせる幅
+    var im = art.img, W = D.w + 2 * b, H = D.h + 2 * b;
+    var ew = art.rot % 2 ? im.naturalHeight : im.naturalWidth, eh = art.rot % 2 ? im.naturalWidth : im.naturalHeight;
+    var s = Math.max(W / ew, H / eh) * art.zoom;
+    return { W: W, H: H, s: s, mx: Math.max(0, (ew * s - W) / 2 / W), my: Math.max(0, (eh * s - H) / 2 / H) };
+  }
+  function clampArt(C) {
+    if (!art.img) return;
+    var g = artGeom(C.front, C.bleed);
+    art.ox = Math.max(-g.mx, Math.min(g.mx, art.ox));
+    art.oy = Math.max(-g.my, Math.min(g.my, art.oy));
+  }
+  function drawArt(ctx, C, k) {
+    var g = artGeom(C.front, C.bleed), im = art.img;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, g.W * k, g.H * k); ctx.clip();
+    ctx.translate((g.W / 2 + art.ox * g.W) * k, (g.H / 2 + art.oy * g.H) * k);
+    ctx.rotate(art.rot * Math.PI / 2);
+    var dw = im.naturalWidth * g.s * k, dh = im.naturalHeight * g.s * k;
+    ctx.drawImage(im, -dw / 2, -dh / 2, dw, dh);
+    ctx.restore();
+  }
+  function effDpi(C) { return art.img ? IN / artGeom(C.front, C.bleed).s : 0; }
+
+  // ===== 奥付 =====
+  function okuLines() {
+    var L = [], t = val("inTitle"), ci = val("inCircle"), au = val("inAuthor"), da = val("inDate"), ev = val("inEvent"), co = val("inContact"), pr = val("inPrinter"), no = val("inNote");
+    if (t) L.push({ t: t, s: 1.5, b: true, rule: true });
+    var who = [ci, au].filter(Boolean).join(" / ");
+    if (who) L.push({ t: who, s: 1 });
+    var when = [da, ev].filter(Boolean).join(" ");
+    if (when) L.push({ t: when, s: 1 });
+    if (co) L.push({ t: co, s: 1 });
+    if (pr) L.push({ t: "印刷: " + pr, s: 0.9 });
+    if (no) L.push({ t: no, s: 0.85 });
+    return L;
+  }
+  // 箱(mm)の中に奥付を描く。返り値は使った最小の文字の大きさ(mm)
+  function drawOku(ctx, C, k, box, pos) {
+    var L = okuLines();
+    if (!L.length) return 0;
+    var base = Math.min(2.8, box.w / 22), gap = 0.45;
+    ctx.save(); ctx.fillStyle = "#222"; ctx.textBaseline = "alphabetic";
+    // 1行ずつ幅に合わせて縮める
+    var sizes = L.map(function (l) {
+      var sz = base * l.s;
+      ctx.font = (l.b ? "bold " : "") + (sz * k) + "px " + C.font;
+      var w = ctx.measureText(l.t).width / k;
+      return w > box.w ? sz * box.w / w : sz;
+    });
+    var total = sizes.reduce(function (a, sz, i) { return a + sz * (1 + gap) + (L[i].rule ? sz * 0.5 : 0); }, 0);
+    var f = total > box.h ? box.h / total : 1;
+    sizes = sizes.map(function (s) { return s * f; });
+    total *= f;
+    var y = pos === "c" ? box.y + (box.h - total) / 2 : box.y + box.h - total;
+    var align = pos === "br" ? "right" : pos === "bl" ? "left" : "center";
+    var x = align === "right" ? box.x + box.w : align === "left" ? box.x : box.x + box.w / 2;
+    ctx.textAlign = align;
+    var minSz = 99;
+    L.forEach(function (l, i) {
+      var sz = sizes[i]; minSz = Math.min(minSz, sz);
+      y += sz;
+      ctx.font = (l.b ? "bold " : "") + (sz * k) + "px " + C.font;
+      ctx.fillText(l.t, x * k, y * k);
+      y += sz * gap;
+      if (l.rule) {
+        var rw = Math.min(box.w, ctx.measureText(l.t).width / k + sz * 2), rx = align === "right" ? x - rw : align === "left" ? x : x - rw / 2;
+        ctx.fillRect(rx * k, (y - sz * 0.15) * k, rw * k, Math.max(1, 0.15 * k));
+        y += sz * 0.5;
+      }
+    });
+    ctx.restore();
+    return minSz;
+  }
+
+  // ===== 宛名面(郵便はがき)。D は縦の仕上がり(mm)、o は仕上がりの左上(mm) =====
+  function drawPostal(ctx, C, k, o) {
+    var D = C.backDim, lw3 = 0.5 * k, lw4 = 0.3 * k;
+    ctx.save(); ctx.strokeStyle = ZIP_RED; ctx.fillStyle = ZIP_RED;
+    // 郵便番号の枠: 上端から12mm・右端から8mm(日本郵便の仕様の目安)。上3けた5.7×8mm、下4けた5.4×8mm
+    var top = o.y + 12, right = o.x + D.w - 8, bh = 8;
+    var x4 = right - (5.4 * 4 + 1.4 * 3);
+    for (var i = 0; i < 4; i++) { ctx.lineWidth = lw4; ctx.strokeRect((x4 + i * 6.8) * k, top * k, 5.4 * k, bh * k); }
+    var x3 = x4 - 2.4 - (5.7 * 3 + 1.3 * 2);
+    for (var j = 0; j < 3; j++) { ctx.lineWidth = lw3; ctx.strokeRect((x3 + j * 7) * k, top * k, 5.7 * k, bh * k); }
+    ctx.fillRect((x4 - 1.8) * k, (top + bh / 2 - 0.25) * k, 1.2 * k, 0.5 * k);
+    ctx.restore();
+    // 「郵便はがき」
+    ctx.save(); ctx.fillStyle = "#222"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = (3.4 * k) + "px " + C.font;
+    var label = "郵便はがき", cx = o.x + D.w / 2, sp = 4.3;
+    Array.from(label).forEach(function (ch, n) { ctx.fillText(ch, (cx + (n - 2) * sp) * k, (o.y + 7.2) * k); });
+    ctx.restore();
+    // 切手の位置
+    ctx.save(); ctx.strokeStyle = "#9a9a9a"; ctx.lineWidth = Math.max(1, 0.2 * k); ctx.setLineDash([1.2 * k, 0.8 * k]);
+    ctx.strokeRect((o.x + 8) * k, (o.y + 8) * k, 21 * k, 25 * k);
+    ctx.setLineDash([]); ctx.fillStyle = "#9a9a9a"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = (2.4 * k) + "px " + C.font;
+    ctx.fillText("切手", (o.x + 18.5) * k, (o.y + 20.5) * k);
+    ctx.restore();
+  }
+
+  // ===== 線(ガイド) =====
+  function drawGuide(ctx, C, D, k, opt) {
+    var b = C.bleed, lw = Math.max(1, 0.25 * k), W = (D.w + 2 * b) * k, H = (D.h + 2 * b) * k;
+    ctx.save();
+    ctx.fillStyle = "rgba(226,72,61,.16)";
+    ctx.fillRect(0, 0, W, b * k); ctx.fillRect(0, H - b * k, W, b * k); ctx.fillRect(0, b * k, b * k, H - 2 * b * k); ctx.fillRect(W - b * k, b * k, b * k, H - 2 * b * k);
+    ctx.strokeStyle = "#2f6fd6"; ctx.lineWidth = lw; ctx.setLineDash([lw * 6, lw * 4]);
+    ctx.strokeRect((b + C.safe) * k, (b + C.safe) * k, (D.w - 2 * C.safe) * k, (D.h - 2 * C.safe) * k);
+    if (opt.half) { ctx.strokeStyle = "#9a9a9a"; ctx.beginPath(); ctx.moveTo(b * k, (b + D.h / 2) * k); ctx.lineTo((b + D.w) * k, (b + D.h / 2) * k); ctx.stroke(); }
+    ctx.setLineDash([]); ctx.strokeStyle = "#e2483d"; ctx.strokeRect(b * k, b * k, D.w * k, D.h * k);
+    if (opt.label) {
+      var fs = Math.min(D.w, D.h) * 0.07 * k;
+      ctx.fillStyle = "rgba(90,70,85,.35)"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "bold " + fs + "px sans-serif"; ctx.fillText(C.name + " " + D.w + "×" + D.h + "mm", W / 2, H / 2 - fs * 0.6);
+      ctx.font = (fs * 0.55) + "px sans-serif"; ctx.fillText("塗り足し" + b + "mm込み " + (D.w + 2 * b) + "×" + (D.h + 2 * b) + "mm", W / 2, H / 2 + fs * 0.6);
+    }
+    if (CREDIT && opt.credit) { ctx.fillStyle = "rgba(90,70,85,.45)"; ctx.font = (Math.min(1.8, b * 0.55) * k) + "px sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText("ポストカードテンプレートメーカー", (b + 2) * k, (D.h + b * 1.5) * k); }
+    ctx.restore();
+  }
+
+  // side: "front" | "back" | "tpl"。返り値 { cv, minFont }
+  function render(C, side, k, guide) {
+    var D = side === "back" ? C.backDim : C.front, b = C.bleed, cv = document.createElement("canvas");
+    cv.width = Math.round((D.w + 2 * b) * k); cv.height = Math.round((D.h + 2 * b) * k);
+    var ctx = cv.getContext("2d"), minFont = 0;
+    if (!ctx) return null;
+    if (side === "tpl") {
+      if (!checked("inClear")) { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height); }
+      drawGuide(ctx, C, D, k, { label: true, credit: true });
+      return { cv: cv, minFont: 0 };
+    }
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+    if (side === "front") {
+      if (art.img) drawArt(ctx, C, k);
+      else if (guide) { ctx.fillStyle = "#b9aeb6"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = (D.w * 0.07 * k) + "px sans-serif"; ctx.fillText("②で絵を選ぶ", cv.width / 2, cv.height / 2); }
+    } else {
+      var o = { x: b, y: b }, s = C.safe;
+      if (C.back === "postal") {
+        drawPostal(ctx, C, k, o);
+        minFont = drawOku(ctx, C, k, { x: o.x + s, y: o.y + D.h / 2 + 3, w: D.w - 2 * s, h: D.h / 2 - 3 - s }, $("inPos").value);
+      } else if (C.back === "oku") {
+        minFont = drawOku(ctx, C, k, { x: o.x + s, y: o.y + s, w: D.w - 2 * s, h: D.h - 2 * s }, $("inPos").value);
+      }
+    }
+    if (guide) drawGuide(ctx, C, D, k, { half: side === "back" && C.back === "postal" });
+    return { cv: cv, minFont: minFont };
+  }
+
+  // ===== 見本 =====
+  var cvF = $("cvFront"), cvB = $("cvBack"), timer = null;
+  function paint(dst, r) { dst.width = r.cv.width; dst.height = r.cv.height; dst.getContext("2d").drawImage(r.cv, 0, 0); r.cv.width = r.cv.height = 0; }
+  function refresh() {
+    var C = conf(), g = checked("inGuide");
+    clampArt(C);
+    var kf = 440 / (C.front.h + 2 * C.bleed), kb = 440 / (C.backDim.h + 2 * C.bleed);
+    var rf = render(C, "front", kf, g), rb = render(C, "back", kb, g);
+    if (!rf || !rb) return;
+    var minFont = rb.minFont;
+    paint(cvF, rf); paint(cvB, rb);
+    var Wf = C.front.w + 2 * C.bleed, Hf = C.front.h + 2 * C.bleed;
+    cvB.setAttribute("aria-label", "裏面の見本(" + (C.back === "postal" ? "郵便はがきの宛名面と奥付" : C.back === "oku" ? "奥付" : "白紙") + ")");
+    var ul = $("spec"); ul.textContent = "";
+    [["仕上がり", C.front.w + "×" + C.front.h + " mm"], ["塗り足し込み", Wf + "×" + Hf + " mm"], ["ピクセル数(" + C.dpi + "dpi)", px(Wf, C.dpi).toLocaleString() + "×" + px(Hf, C.dpi).toLocaleString() + " px"], ["安全線", "仕上がりから" + C.safe + " mm内側"]].forEach(function (row) {
+      var li = document.createElement("li"), s = document.createElement("span"), b = document.createElement("b"); s.textContent = row[0]; b.textContent = row[1]; li.appendChild(s); li.appendChild(b); ul.appendChild(li);
+    });
+    // 注意
+    var fn = "", fw = false;
+    if (art.img) {
+      var d = Math.round(effDpi(C));
+      fn = "絵の解像度: 印刷すると約" + d + "dpi。";
+      if (d < 250) { fn += " 低いので、印刷でぼやけることがあります。もっと大きな画像を使うか、大きさを下げてください。"; fw = true; }
+      $("zoomVal").textContent = Math.round(art.zoom * 100) + "%";
+    }
+    $("frontNote").textContent = fn; $("frontNote").classList.toggle("warn", fw);
+    var bn = "", bw = false;
+    var pr = $("postalRadio");
+    if (pr) {
+      pr.disabled = !C.postalOk;
+      if (!C.postalOk && pr.checked) { pr.checked = false; document.querySelector('input[name="backType"][value="oku"]').checked = true; bn = "2L判は郵便はがきの大きさを超えるので、宛名面にできません。奥付にしました。"; bw = true; }
+    }
+    if (C.back === "postal" && C.land) bn = "宛名面は縦で作ります(表の絵は横のままで大丈夫です。入稿するときは、印刷所へ上下の向きを伝えてください)。";
+    if (minFont && minFont < 1.8) { bn += (bn ? " " : "") + "奥付の文字が小さくなっています(" + r2(minFont) + "mm)。文字を短くするか、項目を減らしてください。"; bw = true; }
+    $("backNote").textContent = bn; $("backNote").classList.toggle("warn", bw);
+    $("okuFields").classList.toggle("hidden", C.back === "none");
+    $("sizeNote").textContent = C.postalOk ? "" : "2L判は郵便はがきとしては送れません(封筒に入れて定形外郵便などで送ります)。";
+    $("creditNote").textContent = EDITION === "full" ? "" : "無料版は、テンプレート画像の塗り足し(切り落とす部分)に小さくツール名が入ります。";
+  }
+  function later() { clearTimeout(timer); timer = setTimeout(refresh, 120); }
+  // 絵を動かす操作は1コマごとにすぐ描き直す
+  var raf = 0;
+  function soon() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; refresh(); }); }
+
+  ["inSize", "inBleed", "inSafe", "inDpi", "inGuide", "inPos", "inFont"].forEach(function (id) { $(id).addEventListener("change", refresh); });
+  document.querySelectorAll('input[name="orient"], input[name="backType"]').forEach(function (e) { e.addEventListener("change", refresh); });
+  ["inTitle", "inCircle", "inAuthor", "inDate", "inEvent", "inContact", "inPrinter", "inNote"].forEach(function (id) { $(id).addEventListener("input", later); });
+
+  // 絵を選ぶ
+  var loadSeq = 0;
+  $("inFile").addEventListener("change", function () {
+    var f = this.files && this.files[0], seq = ++loadSeq, el = this;
+    if (!f) return;
+    var u = URL.createObjectURL(f), im = new Image();
+    im.onload = function () {
+      if (seq !== loadSeq) { URL.revokeObjectURL(u); return; }
+      if (!im.naturalWidth) { im.onerror(); return; }
+      if (art.img) URL.revokeObjectURL(art.img.src);
+      art = { img: im, zoom: 1, ox: 0, oy: 0, rot: 0 };
+      $("inZoom").value = 100; setSt("frontSt", "絵を入れました。見本の上でドラッグ(または矢印キー)で位置を動かせます。"); setSt("outSt", ""); refresh();
+    };
+    im.onerror = function () { URL.revokeObjectURL(u); if (seq !== loadSeq) return; el.value = ""; $("frontNote").textContent = ""; setSt("frontSt", "画像を読み込めませんでした(JPEG・PNGなどを選んでください)。", true); };
+    im.src = u;
+  });
+  $("inZoom").addEventListener("input", function () { art.zoom = +this.value / 100; soon(); });
+  $("rotBtn").addEventListener("click", function () { art.rot = (art.rot + 1) % 4; refresh(); });
+  $("centerBtn").addEventListener("click", function () { art.ox = art.oy = 0; art.zoom = 1; $("inZoom").value = 100; refresh(); });
+  document.querySelectorAll("[data-mv]").forEach(function (b) {
+    b.addEventListener("click", function () { if (!art.img) { setSt("frontSt", "先に絵を選んでください。", true); return; } var v = b.getAttribute("data-mv").split(",").map(Number); art.ox += v[0] * 0.01; art.oy += v[1] * 0.01; refresh(); setSt("frontSt", "絵の位置を動かしました。"); });
+  });
+  var drag = null;
+  cvF.addEventListener("pointerdown", function (e) { if (!art.img || e.button !== 0) return; drag = { x: e.clientX, y: e.clientY, ox: art.ox, oy: art.oy }; cvF.setPointerCapture(e.pointerId); cvF.classList.add("drag"); });
+  cvF.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    var r = cvF.getBoundingClientRect();
+    art.ox = drag.ox + (e.clientX - drag.x) / r.width; art.oy = drag.oy + (e.clientY - drag.y) / r.height; soon();
+  });
+  function endDrag() { drag = null; cvF.classList.remove("drag"); }
+  cvF.addEventListener("pointerup", endDrag); cvF.addEventListener("pointercancel", endDrag);
+  cvF.addEventListener("keydown", function (e) {
+    var m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!m || !art.img) return;
+    e.preventDefault(); var st = e.shiftKey ? 0.05 : 0.01; art.ox += m[0] * st; art.oy += m[1] * st; clampArt(conf()); soon();
+  });
+
+  // ===== 保存 =====
+  function toBlob(c) { return new Promise(function (res) { c.toBlob(function (b) { res(b); }, "image/png"); }); }
+  function download(blob, name) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  var CRC_TABLE = (function () {
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) { var c = n; for (var j = 0; j < 8; j++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
+    return t;
+  })();
+  function crc32(bytes) { var c = 0xffffffff; for (var i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+  // PNGに解像度(pHYs)を書き込む。お絵かきアプリで開いたとき実寸になるように
+  function withPhys(buf, dpi) {
+    var src = new Uint8Array(buf), ppm = Math.round(dpi / 0.0254), chunk = new Uint8Array(21), dv = new DataView(chunk.buffer);
+    dv.setUint32(0, 9); chunk.set([0x70, 0x48, 0x59, 0x73], 4); dv.setUint32(8, ppm); dv.setUint32(12, ppm); chunk[16] = 1;
+    dv.setUint32(17, crc32(chunk.subarray(4, 17)));
+    var sdv = new DataView(src.buffer), pos = 8;
+    while (pos + 12 <= src.length) {
+      var len = sdv.getUint32(pos), type = String.fromCharCode(src[pos + 4], src[pos + 5], src[pos + 6], src[pos + 7]);
+      if (type === "pHYs") { var o1 = new Uint8Array(src.length - (len + 12) + 21); o1.set(src.subarray(0, pos), 0); o1.set(chunk, pos); o1.set(src.subarray(pos + len + 12), pos + 21); return o1; }
+      if (type === "IDAT" || type === "IEND") break;
+      pos += len + 12;
+    }
+    var at = 33, out = new Uint8Array(src.length + 21);
+    out.set(src.subarray(0, at), 0); out.set(chunk, at); out.set(src.subarray(at), at + 21);
+    return out;
+  }
+  var busy = false;
+  function save(side) {
+    if (busy) return; busy = true;
+    var C = conf(), D = side === "back" ? C.backDim : C.front, k = C.dpi / IN;
+    clampArt(C);
+    var name = (side === "tpl" ? "ポストカードテンプレート_" : side === "front" ? "ポストカード_表_" : "ポストカード_裏_") + C.name + "_" + D.w + "x" + D.h + "mm_塗り足し" + C.bleed + "mm_" + C.dpi + "dpi.png";
+    setSt("outSt", "画像を作っています…");
+    setTimeout(function () {
+      var r = null;
+      Promise.resolve().then(function () { r = render(C, side, k, false); return r ? toBlob(r.cv) : null; }).then(function (b) {
+        if (r) r.cv.width = r.cv.height = 0;
+        if (!b) throw new Error("blob");
+        return b.arrayBuffer();
+      }).then(function (buf) {
+        download(new Blob([withPhys(buf, C.dpi)], { type: "image/png" }), name);
+        setSt("outSt", "保存しました(" + px(D.w + 2 * C.bleed, C.dpi).toLocaleString() + "×" + px(D.h + 2 * C.bleed, C.dpi).toLocaleString() + "px・" + C.dpi + "dpi)。");
+        track("postcard_save", { kind: side, size: C.name, back: C.back });
+      }).catch(function () { if (r) r.cv.width = r.cv.height = 0; setSt("outSt", "画像を作れませんでした。解像度を下げてもう一度お試しください。", true); }).then(function () { busy = false; });
+    }, 30);
+  }
+  $("saveBtn").addEventListener("click", function () { save("tpl"); });
+  if ($("saveFrontBtn")) $("saveFrontBtn").addEventListener("click", function () {
+    if (!art.img) { setSt("outSt", "②で表の絵を選んでください。", true); $("inFile").focus(); return; }
+    save("front");
+  });
+  if ($("saveBackBtn")) $("saveBackBtn").addEventListener("click", function () { save("back"); });
+
+  // ===== 家で印刷(仕上がりの大きさで1枚) =====
+  var printUrl = "";
+  function clearPrint() { if (printUrl) URL.revokeObjectURL(printUrl); printUrl = ""; $("printArea").textContent = ""; $("pageStyle").textContent = ""; }
+  function doPrint(side) {
+    if (busy) return;
+    if (side === "front" && !art.img) { setSt("outSt", "②で表の絵を選んでください。", true); $("inFile").focus(); return; }
+    busy = true; clearTimeout(clearTimer); clearPrint();
+    var C = conf(); clampArt(C);
+    var D = side === "back" ? C.backDim : C.front, b = C.bleed, r = render(C, side, 300 / IN, false);
+    if (!r) { busy = false; return; }
+    toBlob(r.cv).then(function (blob) {
+      r.cv.width = r.cv.height = 0;
+      if (!blob) throw new Error("blob");
+      printUrl = URL.createObjectURL(blob);
+      var pc = document.createElement("div"), im = new Image();
+      pc.className = "pc"; pc.style.width = D.w + "mm"; pc.style.height = D.h + "mm";
+      im.alt = ""; im.style.left = -b + "mm"; im.style.top = -b + "mm"; im.style.width = (D.w + 2 * b) + "mm"; im.style.height = (D.h + 2 * b) + "mm";
+      pc.appendChild(im); $("printArea").appendChild(pc);
+      $("pageStyle").textContent = "@page { size: " + D.w + "mm " + D.h + "mm; margin: 0; }";
+      return new Promise(function (res, rej) { im.onload = res; im.onerror = rej; im.src = printUrl; });
+    }).then(function () {
+      setSt("outSt", "印刷画面を開きました。用紙は「" + (C.name === "2L判" ? "2L" : "はがき") + "」、" + (D.w > D.h ? "横向き、" : "") + "倍率は「100%」、フチなしがおすすめです。");
+      track("postcard_print", { side: side, size: C.name });
+      busy = false;
+      setTimeout(function () { window.print(); }, 50);
+    }).catch(function () { busy = false; clearPrint(); setSt("outSt", "印刷用の画像を作れませんでした。", true); });
+  }
+  $("printFrontBtn").addEventListener("click", function () { doPrint("front"); });
+  $("printBackBtn").addEventListener("click", function () { doPrint("back"); });
+  var clearTimer = 0;
+  window.addEventListener("afterprint", function () { clearTimer = setTimeout(clearPrint, 300); });
+
+  if (EDITION === "full") $("pro-section").classList.add("hidden");
+  if (EDITION !== "full") {
+    $("privacyNote").innerHTML = '入力した内容や画像はどこにも送信されません(すべてこのブラウザの中で処理します)。このページでは利用状況の把握のためにアクセス解析(Google Analytics)を使っています(入力した内容は含みません)。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleによるデータの使用について</a>';
+  }
+  refresh();
+})();
+</script>
+<!--UPSELL_JS_START-->
+<script>
+(function () {
+  "use strict";
+  var q = new URLSearchParams(location.search);
+  if (q.get("obs") === "1" || document.documentElement.classList.contains("obs")) return;
+  // 小さな案内(トースト)は、買い切り版がパソコン向けなので、マウス操作の広い画面でだけ出す
+  var pc = !!(window.matchMedia && matchMedia("(pointer:fine) and (min-width:720px)").matches);
+  var buy = document.getElementById("buyLink");
+  var pro = document.getElementById("pro-section");
+  if (!buy || !pro) return;
+  var FEATS = [], CALM = false;
+  var path = location.pathname.replace(/index\.html$/, "");
+  var KEY_CLOSED = "upsell_closed_until:" + path, KEY_SHOWN = "upsell_shown:" + path;
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  function gtagEv(name, p) { if (!window.dataLayer) return; (function () { window.dataLayer.push(arguments); })("event", name, p || {}); }
+
+  var shown = false;
+  function blocked() {
+    if (shown || sess(KEY_SHOWN) === "1") return true;
+    var until = Number(store(KEY_CLOSED) || 0);
+    return until && Date.now() < until;
+  }
+  function feats() {
+    if (FEATS.length) return FEATS;
+    var out = [];
+    var lis = pro.querySelectorAll(".feat-list li");
+    for (var i = 0; i < lis.length && out.length < 3; i++) {
+      var all = lis[i].textContent.replace(/\s+/g, " ").trim();
+      if (/スマホ|HTMLファイル|パソコンで使う/.test(all)) continue;
+      var st = lis[i].querySelectorAll("strong");
+      var t = st.length === 1 ? st[0].textContent : all.split(/[::。]/)[0];
+      t = t.replace(/[((][^()()]*[))]/g, "").replace(/\s+/g, " ").trim();
+      if (t.length > 40) t = t.slice(0, 39) + "…";
+      if (t) out.push(t);
+    }
+    return out;
+  }
+  // 「〜してください」「できません」など、失敗の表示が出ていたら案内しない
+  function failed() {
+    var els = document.querySelectorAll('[role="status"], [role="alert"], [aria-live]');
+    for (var i = 0; i < els.length; i++) {
+      if (pro.contains(els[i]) || !els[i].offsetParent) continue;
+      if (/ください|できません|できませんでした|失敗|ありません|エラー/.test(els[i].textContent)) return true;
+    }
+    return false;
+  }
+  function proVisible() {
+    var r = pro.getBoundingClientRect();
+    return r.top < innerHeight && r.bottom > 0;
+  }
+  function show(trigger) {
+    if (!pc || blocked() || (trigger === "action" && failed()) || proVisible()) return;
+    var list = feats();
+    if (!list.length) return;
+    shown = true;
+    sess(KEY_SHOWN, "1");
+    var box = document.createElement("aside");
+    box.className = "upsell-toast" + (CALM ? " upsell-calm" : "");
+    box.setAttribute("aria-label", "買い切り版のご案内");
+    box.setAttribute("aria-live", "polite");
+    document.body.appendChild(box);
+    var p = document.createElement("p");
+    p.textContent = trigger === "limit" && CALM ? "件数が多いときは、パソコン用の買い切り版(¥100・税込)で続けられます:"
+      : trigger === "limit"
+      ? "この先は買い切り版の機能です。パソコン用の買い切り版(¥100・税込)なら:"
+      : CALM ? "件数が多いときや、香典返しの準備をまとめたいときのために、パソコン用の買い切り版(¥100・税込)もあります:" : "うまくできましたか? パソコン用の買い切り版(¥100・税込)なら、さらに:";
+    var ul = document.createElement("ul");
+    list.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+    var a = document.createElement("a");
+    a.className = "upsell-go";
+    a.id = "upsellToastLink";
+    a.href = buy.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "BOOTHで見る(新しいタブ)";
+    var bg = getComputedStyle(buy).backgroundColor;
+    if (bg && !/rgba?\(0, 0, 0, 0\)|transparent/.test(bg)) a.style.background = bg;
+    var x = document.createElement("button");
+    x.type = "button";
+    x.className = "upsell-x";
+    x.setAttribute("aria-label", "この案内を閉じる");
+    x.textContent = "×";
+    function close(remember) {
+      if (box.parentNode) box.parentNode.removeChild(box);
+      document.removeEventListener("keydown", onKey);
+      if (remember) store(KEY_CLOSED, String(Date.now() + 7 * 864e5));
+    }
+    // Escはページ側の操作(選択解除など)にも使われるので、案内の中にフォーカスがある時だけ閉じる
+    function onKey(e) { if (e.key === "Escape" && box.contains(document.activeElement)) close(true); }
+    x.addEventListener("click", function () { close(true); });
+    a.addEventListener("click", function () { setTimeout(function () { close(false); }, 0); });
+    document.addEventListener("keydown", onKey);
+    setTimeout(function () {
+      var note = document.createElement("small");
+      note.className = "upsell-note";
+      note.textContent = "スマホではファイルを開けない機種があります";
+      box.appendChild(x); box.appendChild(p); box.appendChild(ul); box.appendChild(a); box.appendChild(note);
+    }, 50);
+    gtagEv("upsell_show", { trigger: trigger });
+  }
+
+  // 保存・コピー・印刷・書き出しを押した直後(結果を受け取れたタイミング)
+  var OK = /保存|コピー|印刷|書き出|ダウンロード|共有|PDF/;
+  var NG = /読み込|リセット|消|削除|このブラウザに保存|確認|イメージを見る|戻/;
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("button, a[download], input[type=button], input[type=submit]") : null;
+    if (!el || el.closest("#pro-section, .upsell-toast, #anshin")) return;
+    var label = (el.textContent || el.value || "").replace(/\s+/g, " ");
+    if (!OK.test(label) || NG.test(label)) return;
+    setTimeout(function () { show("action"); }, 1500);
+  }, true);
+
+  // 無料版の上限まわり
+  // (1) ページが出す「買い切り版」の一文に、購入欄へのリンクを足す(スマホでも)。🔒のタブは薄く表示されているので入れない
+  // (2) 案内(パソコンのみ)は、はっきりした合図のときだけ出す: 🔒のクリック・買い切り版にふれたalert・
+  //     初めて出た「〜まで/のみ/以降/入っていません」の上限の一文(計算のたびに出る誘導文や、同じ文の描き直しでは出さない)
+  var SKIP = "#pro-section, .upsell-toast, .upsell-top, #anshin, a, button, label, select, option, h1, h2, h3, .badge, header, footer, nav, textarea, pre, code, [contenteditable], svg";
+  var LIMIT = /まで|のみ|以降|入っていません/;
+  var seenText = {}, ready = false;
+  function goPro(e) {
+    if (e) e.preventDefault();
+    pro.setAttribute("tabindex", "-1");
+    pro.scrollIntoView({ behavior: "smooth", block: "start" });
+    pro.focus({ preventScroll: true });
+  }
+  function linkify(root, deep) {
+    var limitHit = false;
+    var els = root.matches("p, div, span, li") ? [root] : [];
+    if (deep) els = els.concat([].slice.call(root.querySelectorAll("p, div, span, li")));
+    els.forEach(function (el) {
+      if (el.closest(SKIP) || el.closest('[role="radio"], [role="option"], [role="tab"], [role="button"], [tabindex]:not([tabindex="-1"])') || el.querySelector("a, button, p, div, li, input, label")) return;
+      // 選択肢の「○○(買い切り版)」ではなく、文として買い切り版にふれている要素だけ
+      var own = "";
+      for (var n = el.firstChild; n; n = n.nodeType === 1 && n.className === "upsell-inline" ? null : n.nextSibling) if (n.nodeType === 3) own += n.nodeValue;
+      own = own.trim();
+      if (own.indexOf("買い切り版") < 0 || /[((]買い切り版[))]$/.test(own) || /^🔒/.test(own)) return;
+      var key = own.replace(/\d+/g, "#");
+      if (ready && !seenText[key] && LIMIT.test(own) && !el.closest(".teaser, #teaser, [id$=teaser], #tz")) limitHit = true;
+      seenText[key] = 1;
+      if (el.querySelector(".upsell-inline")) return;
+      var a = document.createElement("a");
+      a.className = "upsell-inline";
+      a.href = "#pro-section";
+      a.setAttribute("aria-label", "くわしく:買い切り版の説明へ移動");
+      a.textContent = "くわしく";
+      var ar = document.createElement("span");
+      ar.setAttribute("aria-hidden", "true");
+      ar.textContent = " ↓";
+      a.appendChild(ar);
+      a.addEventListener("click", goPro);
+      el.appendChild(document.createTextNode(" "));
+      el.appendChild(a);
+    });
+    return limitHit;
+  }
+  linkify(document.body, true);
+  setTimeout(function () { ready = true; }, 1500);
+  var topLink = document.querySelector("#upsellTop a");
+  if (topLink) topLink.addEventListener("click", goPro);
+  new MutationObserver(function (ms) {
+    // 変わったところだけを調べる(足された要素はその中も、文字の変更は親要素だけ)
+    var hit = false, done = new Set();
+    function check(t, deep) {
+      if (!t || t.nodeType !== 1 || done.has(t) || t.closest(".upsell-toast")) return;
+      done.add(t);
+      if (linkify(t, deep)) hit = true;
+    }
+    ms.forEach(function (m) {
+      if (m.type === "characterData") { check(m.target.parentNode, false); return; }
+      check(m.target, false);
+      for (var i = 0; i < m.addedNodes.length; i++) if (m.addedNodes[i].nodeType === 1) check(m.addedNodes[i], true);
+    });
+    if (hit) setTimeout(function () { show("limit"); }, 800);
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  document.addEventListener("click", function (e) {
+    var el = e.target && e.target.closest ? e.target.closest("button, div, span, li") : null;
+    var first = el && el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild.nodeValue : "";
+    if (!/^\s*🔒/.test(first) || e.target.closest("#pro-section")) return;
+    if (pc) setTimeout(function () { show("limit"); }, 300); else goPro();
+  }, true);
+  var origAlert = window.alert;
+  window.alert = function (msg) {
+    var r = origAlert.apply(window, arguments);
+    if (/買い切り版/.test(String(msg))) setTimeout(function () { show("limit"); }, 300);
+    return r;
+  };
+})();
+</script>
+<!--UPSELL_JS_END-->
+</body>
+</html>
